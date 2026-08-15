@@ -1,0 +1,101 @@
+.floating-button {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background-color: #007bff;
+  border: none;
+  border-radius: 50%;
+  width: 60px;
+  height: 60px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.floating-button:hover {
+  transform: scale(1.05);
+}
+
+@keyframes growFromButton {
+  0% {
+    transform: scale(0);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.chat-box {
+  position: fixed;
+  bottom: 80px;
+  right: 80px;
+  width: 380px;
+  height: 500px;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  z-index: 999;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+
+  /* 💥 parte crucial */
+  animation: growFromButton 0.25s ease-out;
+  transform-origin: bottom right;
+}
+
+.chat-box.hidden {
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(0.95);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  display: none;
+}
+
+.chat-box.visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: scale(1);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  display: block;
+}
+
+.floating-button:hover {
+  transform: scale(1.05);
+}
+
+/* Ícones dentro do botão */
+.floating-button .icon-chat,
+.floating-button .icon-close {
+  position: absolute;
+  transition: opacity 0.2s ease;
+}
+
+/* Quando o chat está aberto, classe adicionada em <button> */
+.floating-button.chat-open .icon-chat {
+  opacity: 1;
+}
+
+.floating-button.chat-open .icon-close {
+  opacity: 0;
+}
+
+/* Ao passar o mouse: mostra o X, oculta o ícone de chat */
+.floating-button.chat-open:hover .icon-chat {
+  opacity: 0;
+}
+
+.floating-button.chat-open:hover .icon-close {
+  opacity: 1;
+}
+
+/* Quando o chat está fechado, só mostra o ícone de chat */
+.floating-button:not(.chat-open) .icon-close {
+  display: none;
+}
+

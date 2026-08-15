@@ -1,0 +1,140 @@
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%; /* ✅ Correção aqui */
+  height: 100vh;
+  overflow-x: hidden;
+  font-family: 'Manrope', 'Inter', sans-serif;
+  color: white;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  background: url('/background-glow.png') no-repeat center center fixed;
+  background-size: cover;
+}
+
+
+/* Container principal */
+#root {
+  width: 100%;
+  min-height: 100vh;
+  position: relative;
+  z-index: 1;
+}
+
+/* === Glassmorphism Cards === */
+.card {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.02));
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 1rem;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(40px);
+  -webkit-backdrop-filter: blur(40px);
+  padding: 1.25rem 1.5rem;
+  transition: all 0.3s ease;
+}
+.card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+/* === Globo (canvas ou imagem) === */
+.globe-wrapper {
+  position: absolute;
+  top: 5px;
+  right: 20px;
+  width: 36%;
+  margin-bottom: -20px;
+  max-width: 480px;
+  pointer-events: none;
+  z-index: 0;
+  animation: float 6s ease-in-out infinite;
+}
+
+/* Animação de flutuação */
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+/* Dashboard layout responsivo */
+.dashboard-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 2rem;
+  padding-top: 1rem;
+  margin-top: -40px;
+}
+
+/* Rodapé */
+footer {
+  margin-top: 3rem;
+  text-align: center;
+  font-size: 0.9rem;
+  color: #aaa;
+}
+
+/* Logo */
+.logo {
+  height: 4em;
+  padding: 1em;
+  transition: filter 300ms;
+}
+
+.logo:hover {
+  filter: drop-shadow(0 0 2em #4f46e5aa);
+}
+
+.logo.react:hover {
+  filter: drop-shadow(0 0 2em #61dafb);
+}
+
+@keyframes logo-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  a:nth-of-type(2) .logo {
+    animation: logo-spin infinite 20s linear;
+  }
+}
+
+/* Texto informativo */
+.read-the-docs {
+  color: #aaa;
+  font-size: 0.9rem;
+}
+
+/* Responsividade para o globo */
+@media (max-width: 1024px) {
+  .globe-wrapper {
+    position: relative;
+    top: 0;
+    right: 0;
+    width: 100%;
+    max-width: none;
+    margin-top: 2rem;
+    display: flex;
+    justify-content: center;
+  }
+
+  .dashboard-container {
+    flex-direction: column;
+    align-items: center;
+  }
+}
+
+.bg-radial-glow {
+  background: radial-gradient(circle at center, rgba(0, 123, 255, 0.25), transparent 70%);
+  pointer-events: none;
+}
